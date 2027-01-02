@@ -47,7 +47,10 @@ base64 = "0.23.1"
 bytes = "1.12.2"
 # CEL, the expression language for job host predicates and image-set member
 # refinements. Wrapped by `switchboard::predicate`; nothing else names it.
-cel = "0.16.1"
+cel = { version = "0.16.1", default-features = false, features = [
+  "ext_encoders",
+  "regex",
+] }
 chrono = "0.4.46"
 clap = "4.6.10"
 digest-io = "0.1.0"
