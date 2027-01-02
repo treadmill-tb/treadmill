@@ -127,7 +127,6 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 serde_path_to_error = { workspace = true }
 serde_with = { workspace = true }
-humantime-serde = { workspace = true }
 # OpenAPI snapshot emitted as YAML (api-spec/openapi.yaml)
 serde_norway = { workspace = true }
 # Configuration deserialization
@@ -165,11 +164,6 @@ phc = "0.6.1"
 sd-notify = { workspace = true }
 
 [dev-dependencies]
-sqlx-cli = { version = "0.9.1", features = [
-  "postgres",
-  "rustls",
-  "completions",
-] }
 # Activate the `macros` feature on tokio for tests only — `#[sqlx::test]`
 # expands to `#[tokio::test]`, which requires it. Non-test builds stay
 # slim.

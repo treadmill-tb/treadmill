@@ -59,7 +59,7 @@ pub struct LocalJobArgs {
 
     /// Stop the job automatically after this duration (e.g. `5m`, `30s`).
     /// Without it the job runs until the guest exits or Ctrl-C.
-    #[arg(long, value_parser = humantime::parse_duration)]
+    #[arg(long, value_parser = treadmill_rs::util::human_duration::parse)]
     pub stop_after: Option<Duration>,
 
     /// Job id to use. Defaults to a fresh random UUID.

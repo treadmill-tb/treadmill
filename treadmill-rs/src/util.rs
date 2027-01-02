@@ -98,6 +98,41 @@ pub mod chrono {
     }
 }
 
+/// Human-readable durations in configuration files and on the command line,
+/// such as `500ms`, `1h 30m` or `7d`.
+///
+/// For use as `#[serde(with = "treadmill_rs::util::human_duration")]`, or as a
+/// clap `value_parser` through [`parse`](human_duration::parse).
+pub mod human_duration {
+    use std::time::Duration;
+
+    use jiff::{Span, SpanRelativeTo};
+    use serde::{Deserialize, Deserializer, Serializer};
+
+    /// Parse a duration. Days and weeks are fixed multiples of 24 hours. Months
+    /// and years have no fixed length and are rejected.
+    pub fn parse(s: &str) -> Result<Duration, jiff::Error> {
+        // A bare zero is the one number that needs no unit.
+        if s.trim() == "0" {
+            return Ok(Duration::ZERO);
+        }
+        s.trim()
+            .parse::<Span>()?
+            .to_duration(SpanRelativeTo::days_are_24_hours())?
+            .try_into()
+    }
+
+    pub fn serialize<S: Serializer>(duration: &Duration, serializer: S) -> Result<S::Ok, S::Error> {
+        jiff::fmt::serde::unsigned_duration::friendly::compact::required::serialize(
+            duration, serializer,
+        )
+    }
+
+    pub fn deserialize<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Duration, D::Error> {
+        parse(&String::deserialize(deserializer)?).map_err(serde::de::Error::custom)
+    }
+}
+
 /// A value that must not appear in logs.
 ///
 /// The wrapper is transparent on the wire — these types exist to be sent, and
@@ -132,8 +167,49 @@ impl<T> std::fmt::Debug for Secret<T> {
 
 #[cfg(test)]
 mod tests {
-    use super::Secret;
+    use std::time::Duration;
+
+    use super::{Secret, human_duration};
     use crate::api::switchboard::AuthToken;
+
+    #[test]
+    fn human_durations_parse() {
+        const HOUR: u64 = 3600;
+        for (text, expected) in [
+            ("0", Duration::ZERO),
+            ("0s", Duration::ZERO),
+            ("500us", Duration::from_micros(500)),
+            ("100ms", Duration::from_millis(100)),
+            ("2s", Duration::from_secs(2)),
+            ("30m", Duration::from_secs(1800)),
+            ("30 min", Duration::from_secs(1800)),
+            ("24h", Duration::from_secs(24 * HOUR)),
+            ("1h 30m", Duration::from_secs(5400)),
+            ("1h30m", Duration::from_secs(5400)),
+            ("2hours 5minutes", Duration::from_secs(7500)),
+            ("7d", Duration::from_secs(7 * 24 * HOUR)),
+            ("7days", Duration::from_secs(7 * 24 * HOUR)),
+            ("2w", Duration::from_secs(14 * 24 * HOUR)),
+        ] {
+            assert_eq!(human_duration::parse(text).unwrap(), expected, "{text}");
+        }
+    }
+
+    #[test]
+    fn ambiguous_human_durations_are_rejected() {
+        for text in [
+            "",
+            "10",
+            "-5s",
+            "5s ago",
+            "1month",
+            "1M",
+            "1y",
+            "1 fortnight",
+        ] {
+            assert!(human_duration::parse(text).is_err(), "{text}");
+        }
+    }
 
     #[test]
     fn debug_does_not_leak_the_value() {

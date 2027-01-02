@@ -47,11 +47,17 @@ fn default_sweep_interval() -> Duration {
 #[derive(Deserialize, Debug, Clone)]
 pub struct RetentionConfig {
     /// Minimum age of a retired working directory before it is deleted.
-    #[serde(with = "humantime_serde", default = "default_grace_period")]
+    #[serde(
+        with = "treadmill_rs::util::human_duration",
+        default = "default_grace_period"
+    )]
     pub grace_period: Duration,
 
     /// Interval at which retired working directories are collected.
-    #[serde(with = "humantime_serde", default = "default_sweep_interval")]
+    #[serde(
+        with = "treadmill_rs::util::human_duration",
+        default = "default_sweep_interval"
+    )]
     pub sweep_interval: Duration,
 }
 

@@ -48,12 +48,12 @@ pub struct SupervisorWSWorkerConfig {
     /// How often the switchboard PINGs the supervisor over the WebSocket.
     /// Parsed at config-load time from a human-readable duration string
     /// (e.g. `"2s"`, `"500ms"`); negative values are impossible by type.
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "treadmill_rs::util::human_duration")]
     pub supervisor_ping_interval: Duration,
     /// Maximum time the switchboard will wait for a PONG from the supervisor
     /// before declaring the peer dead and terminating the worker. Parsed at
     /// config-load time from a human-readable duration string (e.g. `"10s"`).
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "treadmill_rs::util::human_duration")]
     pub supervisor_pong_dead: Duration,
     /// How often the worker runs a [`reconcile`] pass, converging the DB's
     /// desired state against the cached supervisor status. Deliberately separate
@@ -67,12 +67,12 @@ pub struct SupervisorWSWorkerConfig {
     /// stream keep fresh — so an event-bus wake costs no round trip.
     ///
     /// [`reconcile`]: SupervisorWSWorker::reconcile
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "treadmill_rs::util::human_duration")]
     pub supervisor_reconcile_interval: Duration,
     /// Minimum spacing between event-driven reconcile passes (the cooldown of
     /// the worker's debounced change-notification wake);
     /// `supervisor_reconcile_interval` remains the staleness ceiling.
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "treadmill_rs::util::human_duration")]
     pub supervisor_event_debounce: Duration,
 }
 

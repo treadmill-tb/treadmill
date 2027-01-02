@@ -108,8 +108,6 @@ fn type_name(value: &cel::Value) -> &'static str {
         Value::String(_) => "a string",
         Value::Bytes(_) => "bytes",
         Value::Bool(_) => "a bool",
-        Value::Duration(_) => "a duration",
-        Value::Timestamp(_) => "a timestamp",
         Value::Null => "null",
         _ => "an unsupported type",
     }
