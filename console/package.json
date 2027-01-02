@@ -4,11 +4,11 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "codegen": "openapi-typescript ../switchboard/api-spec/openapi.yaml -o app/api/schema.d.ts && json2ts -i ../treadmill-rs/protocol-schema/host_spec_latest.schema.json -o app/api/host-spec.d.ts --unknownAny",
+    "codegen": "openapi-typesafe ../switchboard/api-spec/openapi.yaml -o app/api/schema.d.ts && json2ts -i ../treadmill-rs/protocol-schema/host_spec_latest.schema.json -o app/api/host-spec.d.ts --unknownAny",
     "dev": "react-router dev",
     "build": "react-router build",
     "typecheck": "react-router typegen && tsc",
-    "lint": "eslint ."
+    "lint": "oxlint"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",
@@ -39,18 +39,11 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "eslint": "^10.17.0",
-    "eslint-plugin-react-hooks": "^7.1.1",
     "json-schema-to-typescript": "^18.5.0",
-    "openapi-typescript": "^7.13.0",
-    "typescript": "6.0.3",
-    "typescript-eslint": "^8.79.0",
+    "openapi-typesafe": "^1.0.0",
+    "oxlint": "^1.100.0",
+    "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vite-plugin-svgr": "^5.2.0"
-  },
-  "overrides": {
-    "openapi-typescript": {
-      "typescript": "$typescript"
-    }
   }
 }

@@ -29,7 +29,7 @@
 
           nodejs = pkgs.nodejs_26;
 
-          # openapi-typescript's redocly core reads this; keep it from
+          # openapi-typesafe's redocly core reads this; keep it from
           # attempting any network in the sandbox.
           REDOCLY_TELEMETRY = "off";
 

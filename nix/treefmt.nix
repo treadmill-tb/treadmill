@@ -48,7 +48,7 @@
           "switchboard/migrations/20260830193110_host_spec_predicate_maintenance.sql"
           "switchboard/migrations/20260830202933_drop_host_tags.sql"
           "switchboard/migrations/20261107162616_bot_users.sql"
-          # Generated (openapi-typescript); kept as raw codegen output so the
+          # Generated (openapi-typesafe); kept as raw codegen output so the
           # drift check in nix/console.nix is a byte-for-byte diff.
           "console/app/api/schema.d.ts"
           "console/app/api/host-spec.d.ts"
