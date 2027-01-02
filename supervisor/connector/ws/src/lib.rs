@@ -44,11 +44,17 @@ pub struct WsConnectorConfig {
     /// How often this connector sends a WebSocket PING to the switchboard.
     /// Local to the supervisor side; deliberately not part of the protocol
     /// handshake (each side runs its own keepalive). Defaults to 10s.
-    #[serde(with = "humantime_serde", default = "default_ping_interval")]
+    #[serde(
+        with = "treadmill_rs::util::human_duration",
+        default = "default_ping_interval"
+    )]
     ping_interval: Duration,
     /// How long this connector waits for a PONG before declaring the switchboard
     /// dead and dropping the connection. Defaults to 60s.
-    #[serde(with = "humantime_serde", default = "default_pong_timeout")]
+    #[serde(
+        with = "treadmill_rs::util::human_duration",
+        default = "default_pong_timeout"
+    )]
     pong_timeout: Duration,
 }
 

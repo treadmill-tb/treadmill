@@ -58,8 +58,7 @@ futures = { version = "0.3.34", default-features = false }
 futures-util = "0.3.34"
 hex = "0.4.3"
 http = "1.6.0"
-humantime = "2.4.0"
-humantime-serde = "1.1.1"
+jiff = { version = "1.2.0", default-features = false, features = ["std"] }
 jsonwebtoken = { version = "12.0.0", default-features = false }
 log = "0.4.35"
 # NATS log streaming: client + JetStream (async-nats), and per-job bearer-JWT

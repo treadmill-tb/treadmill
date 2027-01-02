@@ -130,7 +130,10 @@ pub struct LogPublisherConfig {
     /// the frame is closed and spilled regardless of size. This is the delay a
     /// console viewer sees on a channel that trickles; lowering it costs
     /// proportionally more (and smaller) NATS messages.
-    #[serde(with = "humantime_serde", default = "default_flush_interval")]
+    #[serde(
+        with = "treadmill_rs::util::human_duration",
+        default = "default_flush_interval"
+    )]
     pub flush_interval: Duration,
 
     /// Level at or above which the supervisor's own tracing events are

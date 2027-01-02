@@ -143,7 +143,10 @@ pub struct JobGatewayConfig {
     /// used as primary gateway.
     pub endpoints: Vec<JobGatewayEndpoint>,
     /// Lifetime of a minted service token.
-    #[serde(with = "humantime_serde", default = "default_token_ttl")]
+    #[serde(
+        with = "treadmill_rs::util::human_duration",
+        default = "default_token_ttl"
+    )]
     pub token_ttl: Duration,
     /// Ed25519 private key **seed**, hex-encoded; whose public key and `kid`
     /// are derived at startup.
@@ -316,41 +319,53 @@ pub struct ServiceConfig {
     #[serde(with = "human_duration")]
     pub host_liveness_timeout: chrono::TimeDelta,
     /// How often the switchboard should send PING messages to supervisor.
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "treadmill_rs::util::human_duration")]
     pub supervisor_ping_interval: Duration,
     /// Time without a PONG response from a supervisor before the switchboard
     /// closes the connection.
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "treadmill_rs::util::human_duration")]
     pub supervisor_pong_dead: Duration,
     /// How often the per-host worker runs a reconcile pass, converging the DB's
     /// desired state against the supervisor's reported state (and dispatching
     /// newly-scheduled jobs). Kept separate from `supervisor_ping_interval`: it
     /// sets scheduling latency, not liveness-detection cadence.
-    #[serde(with = "humantime_serde")]
+    #[serde(with = "treadmill_rs::util::human_duration")]
     pub supervisor_reconcile_interval: Duration,
     /// Minimum spacing between event-driven scheduling passes under sustained
     /// DB change notifications; `match_interval` remains the staleness ceiling.
-    #[serde(with = "humantime_serde", default = "default_scheduler_event_debounce")]
+    #[serde(
+        with = "treadmill_rs::util::human_duration",
+        default = "default_scheduler_event_debounce"
+    )]
     pub scheduler_event_debounce: Duration,
     /// Minimum spacing between event-driven reconcile passes of a per-host
     /// worker; `supervisor_reconcile_interval` remains the staleness ceiling.
     #[serde(
-        with = "humantime_serde",
+        with = "treadmill_rs::util::human_duration",
         default = "default_supervisor_event_debounce"
     )]
     pub supervisor_event_debounce: Duration,
     /// Minimum spacing between change pings pushed to a client watch (SSE)
     /// channel under sustained DB change notifications.
-    #[serde(with = "humantime_serde", default = "default_sse_event_debounce")]
+    #[serde(
+        with = "treadmill_rs::util::human_duration",
+        default = "default_sse_event_debounce"
+    )]
     pub sse_event_debounce: Duration,
     /// Interval between keepalive comments on a client watch (SSE) channel, to
     /// keep idle intermediaries from dropping the connection.
-    #[serde(with = "humantime_serde", default = "default_sse_keepalive")]
+    #[serde(
+        with = "treadmill_rs::util::human_duration",
+        default = "default_sse_keepalive"
+    )]
     pub sse_keepalive: Duration,
     /// How long a client watch (SSE) channel stays open before the server ends
     /// it and the client reconnects (re-authorizing). Applied with jitter so
     /// channels opened together do not all expire at once.
-    #[serde(with = "humantime_serde", default = "default_sse_channel_ttl")]
+    #[serde(
+        with = "treadmill_rs::util::human_duration",
+        default = "default_sse_channel_ttl"
+    )]
     pub sse_channel_ttl: Duration,
 }
 

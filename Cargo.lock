@@ -1839,22 +1839,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "62d75c6c4b2ce8385bdbe2bd2355b3df6a50f75d42b18d460d05c6e094c025b3"
 
 [[package]]
-name = "humantime"
-version = "2.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "15cdd26707701c53297e2fa6afb323d55fbc1d0810c3aec078ae3ef0424c3c15"
-
-[[package]]
-name = "humantime-serde"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "57a3db5ea5923d99402c94e9feb261dc5ee9b4efa158b0315f788cf549cc200c"
-dependencies = [
- "humantime",
- "serde",
-]
-
-[[package]]
 name = "hybrid-array"
 version = "0.4.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5161,7 +5145,6 @@ version = "0.1.0"
 dependencies = [
  "async-trait",
  "clap",
- "humantime",
  "tokio",
  "tracing",
  "treadmill-rs",
@@ -5224,6 +5207,7 @@ dependencies = [
  "chrono",
  "fundu",
  "http",
+ "jiff 1.2.0",
  "oci-spec",
  "reqwest",
  "schemars 1.2.3",
@@ -5249,7 +5233,6 @@ dependencies = [
  "bytes",
  "chrono",
  "futures-util",
- "humantime-serde",
  "nix 0.32.0",
  "oci-client",
  "oci-spec",
@@ -5291,7 +5274,6 @@ dependencies = [
  "headers",
  "hex",
  "http",
- "humantime-serde",
  "indoc",
  "jsonwebtoken",
  "linkme",
@@ -5336,7 +5318,6 @@ dependencies = [
  "async-trait",
  "base64 0.23.1",
  "futures-util",
- "humantime-serde",
  "rand 0.10.5",
  "rustls",
  "serde",

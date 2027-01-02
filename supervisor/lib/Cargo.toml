@@ -15,7 +15,6 @@ axum = { workspace = true }
 bytes = { workspace = true }
 chrono = { workspace = true }
 futures-util = { workspace = true }
-humantime-serde = { workspace = true }
 nix = { workspace = true, features = ["signal"] }
 oci-client = { workspace = true }
 oci-spec = { workspace = true }
