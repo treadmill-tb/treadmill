@@ -11,11 +11,11 @@
   go_1_27,
 }:
 let
-  version = "2.1.23";
+  version = "2.1.24";
 
   zui = fetchurl {
-    url = "https://github.com/project-zot/zui/releases/download/commit-ce3819c/zui.tgz";
-    hash = "sha256-g2wQoNCPq4h8nFBeyz9IJsr2Z5waWU8Ep5oO9PoVuAo=";
+    url = "https://github.com/project-zot/zui/releases/download/commit-4496ae6/zui.tgz";
+    hash = "sha256-iyPtU4h93YrJM4KGHanRQu/W/A2GRkjNEbzTcDXKWZs=";
   };
 in
 (buildGoModule.override { go = go_1_27; }) {
@@ -26,10 +26,10 @@ in
     owner = "project-zot";
     repo = "zot";
     tag = "v${version}";
-    hash = "sha256-Q21qFoZzOpJe7oJP4RSGiBvhPF9znCF2ndegsVSHQnY=";
+    hash = "sha256-ivl8E4Z4seoqoitvz1J2BIrH2blwfgnyQKxRxJPr+l4=";
   };
 
-  vendorHash = "sha256-ILHn4EUCHLpwdgSj/CBlX58R1D2zJhr+H6HkcAOdhis=";
+  vendorHash = "sha256-8Sk7DCsepmrNdgKfBGn+SArq+yLgAEWZzWALZZ5EnnQ=";
   doCheck = false;
 
   env.CGO_ENABLED = "0";

@@ -48,7 +48,26 @@ export type GpioActive = "low" | "high";
  *
  * A released DUT pin floats, unless the DUT pulls it up or down.
  */
-export type GpioDrive = "push_pull" | "open_drain" | "open_source";
+export type GpioDrive =
+  /**
+   * The host can drive the DUT pin high and low. Examples: a direct wire,
+   * with or without a series resistor, or a push-pull buffer or inverter.
+   */
+  | "push_pull"
+  /**
+   * The host can pull the DUT pin low or release it. Examples: an NPN
+   * transistor or N-MOSFET to ground, an open-drain buffer, a diode with its
+   * cathode towards the host, or a direct wire that another part of the
+   * board also pulls low.
+   */
+  | "open_drain"
+  /**
+   * The host can drive the DUT pin high or release it. Examples: a PNP
+   * transistor or P-MOSFET to the supply, an open-source buffer, a diode
+   * with its anode towards the host, or a direct wire that another part of
+   * the board also drives high.
+   */
+  | "open_source";
 /**
  * The machine a host is, and the images it can boot.
  */
@@ -306,6 +325,8 @@ export interface GpioPin {
    * transistor. The DUT pin then sits at the opposite level of the host
    * line. The supervisor applies the inversion, so jobs always see the DUT
    * pin's level.
+   *
+   * @default false
    */
   inverted?: boolean;
   /**

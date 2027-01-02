@@ -155,10 +155,8 @@ $$;
 
 -- DELETE can never introduce a second owner, so the check runs on INSERT/UPDATE.
 CREATE CONSTRAINT TRIGGER user_emails_verified_owner
-AFTER insert
-OR
-UPDATE ON tml_switchboard.user_emails FOR each ROW
-EXECUTE function tml_switchboard.user_emails_verified_single_owner ();
+AFTER INSERT OR UPDATE ON tml_switchboard.user_emails FOR EACH ROW
+EXECUTE FUNCTION tml_switchboard.user_emails_verified_single_owner ();
 
 
 -- A group/organization. Owns resources and aggregates members like any subject.
@@ -320,10 +318,8 @@ $$;
 
 -- DELETE can never create a cycle, so the check runs on INSERT/UPDATE only.
 CREATE CONSTRAINT TRIGGER group_members_acyclic
-AFTER insert
-OR
-UPDATE ON tml_switchboard.group_members FOR each ROW
-EXECUTE function tml_switchboard.group_members_no_cycle ();
+AFTER INSERT OR UPDATE ON tml_switchboard.group_members FOR EACH ROW
+EXECUTE FUNCTION tml_switchboard.group_members_no_cycle ();
 
 
 -- Declares that a group's membership is auto-synced from an external source
@@ -417,10 +413,8 @@ $$;
 
 
 CREATE CONSTRAINT TRIGGER api_tokens_non_expiring_bot
-AFTER insert
-OR
-UPDATE ON tml_switchboard.api_tokens FOR each ROW
-EXECUTE function tml_switchboard.api_tokens_non_expiring_bot ();
+AFTER INSERT OR UPDATE ON tml_switchboard.api_tokens FOR EACH ROW
+EXECUTE FUNCTION tml_switchboard.api_tokens_non_expiring_bot ();
 
 
 -- =============================================================================
@@ -932,10 +926,9 @@ end;
 $$;
 
 
-CREATE TRIGGER host_specs_append_only before
-UPDATE
-OR delete ON tml_switchboard.host_specs FOR each ROW
-EXECUTE function tml_switchboard.deny_host_spec_change ();
+CREATE TRIGGER host_specs_append_only
+BEFORE UPDATE OR DELETE ON tml_switchboard.host_specs FOR EACH ROW
+EXECUTE FUNCTION tml_switchboard.deny_host_spec_change ();
 
 
 -- =============================================================================
@@ -1038,16 +1031,14 @@ end;
 $$;
 
 
-CREATE TRIGGER host_grants_irrevocable before delete
-OR
-UPDATE ON tml_switchboard.host_grants FOR each ROW
-EXECUTE function tml_switchboard.deny_irrevocable_grant_change ();
+CREATE TRIGGER host_grants_irrevocable
+BEFORE DELETE OR UPDATE ON tml_switchboard.host_grants FOR EACH ROW
+EXECUTE FUNCTION tml_switchboard.deny_irrevocable_grant_change ();
 
 
-CREATE TRIGGER job_grants_irrevocable before delete
-OR
-UPDATE ON tml_switchboard.job_grants FOR each ROW
-EXECUTE function tml_switchboard.deny_irrevocable_grant_change ();
+CREATE TRIGGER job_grants_irrevocable
+BEFORE DELETE OR UPDATE ON tml_switchboard.job_grants FOR EACH ROW
+EXECUTE FUNCTION tml_switchboard.deny_irrevocable_grant_change ();
 
 
 -- =============================================================================
@@ -1463,10 +1454,9 @@ end;
 $$;
 
 
-CREATE TRIGGER image_set_generations_append_only before
-UPDATE
-OR delete ON tml_switchboard.image_set_generations FOR each ROW
-EXECUTE function tml_switchboard.deny_generation_change ();
+CREATE TRIGGER image_set_generations_append_only
+BEFORE UPDATE OR DELETE ON tml_switchboard.image_set_generations FOR EACH ROW
+EXECUTE FUNCTION tml_switchboard.deny_generation_change ();
 
 
 -- Image-set permissions. Authorization is the standard ownership ∨ grant
@@ -1598,10 +1588,9 @@ end;
 $$;
 
 
-CREATE TRIGGER audit_events_append_only before
-UPDATE
-OR delete ON tml_switchboard.audit_events FOR each ROW
-EXECUTE function tml_switchboard.deny_audit_event_change ();
+CREATE TRIGGER audit_events_append_only
+BEFORE UPDATE OR DELETE ON tml_switchboard.audit_events FOR EACH ROW
+EXECUTE FUNCTION tml_switchboard.deny_audit_event_change ();
 
 
 -- =============================================================================
@@ -1672,29 +1661,25 @@ $$;
 -- write would wake it again, sustaining a wake/write cycle at the debounce
 -- rate.
 CREATE TRIGGER jobs_notify_write
-AFTER insert
-OR delete ON tml_switchboard.jobs FOR each ROW
-EXECUTE function tml_switchboard.notify_change ('job_id', 'dispatched_on_host_id');
+AFTER INSERT OR DELETE ON tml_switchboard.jobs FOR EACH ROW
+EXECUTE FUNCTION tml_switchboard.notify_change ('job_id', 'dispatched_on_host_id');
 
 
 CREATE TRIGGER jobs_notify_update
-AFTER
-UPDATE ON tml_switchboard.jobs FOR each ROW WHEN (OLD.* IS DISTINCT FROM NEW.*)
-EXECUTE function tml_switchboard.notify_change ('job_id', 'dispatched_on_host_id');
+AFTER UPDATE ON tml_switchboard.jobs FOR EACH ROW WHEN (OLD.* IS DISTINCT FROM NEW.*)
+EXECUTE FUNCTION tml_switchboard.notify_change ('job_id', 'dispatched_on_host_id');
 
 
 -- Keyed on the owning job alone: a receiver watching a job re-reads its whole
 -- service set, and nothing subscribes to an individual service row.
 CREATE TRIGGER job_services_notify_write
-AFTER insert
-OR delete ON tml_switchboard.job_services FOR each ROW
-EXECUTE function tml_switchboard.notify_change ('job_id');
+AFTER INSERT OR DELETE ON tml_switchboard.job_services FOR EACH ROW
+EXECUTE FUNCTION tml_switchboard.notify_change ('job_id');
 
 
 CREATE TRIGGER job_services_notify_update
-AFTER
-UPDATE ON tml_switchboard.job_services FOR each ROW WHEN (OLD.* IS DISTINCT FROM NEW.*)
-EXECUTE function tml_switchboard.notify_change ('job_id');
+AFTER UPDATE ON tml_switchboard.job_services FOR EACH ROW WHEN (OLD.* IS DISTINCT FROM NEW.*)
+EXECUTE FUNCTION tml_switchboard.notify_change ('job_id');
 
 
 -- Column-filtered so that heartbeat refreshes (`last_seen_at`) never notify:
@@ -1703,14 +1688,12 @@ EXECUTE function tml_switchboard.notify_change ('job_id');
 -- clean disconnect only NULLs `last_seen_at` and deliberately stays silent —
 -- no receiver acts on host death, the liveness cutoff covers it.
 CREATE TRIGGER hosts_notify_write
-AFTER insert
-OR delete ON tml_switchboard.hosts FOR each ROW
-EXECUTE function tml_switchboard.notify_change ('host_id');
+AFTER INSERT OR DELETE ON tml_switchboard.hosts FOR EACH ROW
+EXECUTE FUNCTION tml_switchboard.notify_change ('host_id');
 
 
 CREATE TRIGGER hosts_notify_update
-AFTER
-UPDATE ON tml_switchboard.hosts FOR each ROW WHEN (
+AFTER UPDATE ON tml_switchboard.hosts FOR EACH ROW WHEN (
     -- Exclude `last_seen_at` from check
     (to_jsonb(OLD) - 'last_seen_at') IS DISTINCT FROM (to_jsonb(NEW) - 'last_seen_at')
 )
@@ -1724,5 +1707,5 @@ EXECUTE FUNCTION tml_switchboard.notify_change ('host_id');
 --
 -- No UPDATE/DELETE trigger: the table is append-only.
 CREATE TRIGGER host_specs_notify_write
-AFTER insert ON tml_switchboard.host_specs FOR each ROW
-EXECUTE function tml_switchboard.notify_change ('host_id');
+AFTER INSERT ON tml_switchboard.host_specs FOR EACH ROW
+EXECUTE FUNCTION tml_switchboard.notify_change ('host_id');
