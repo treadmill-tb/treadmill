@@ -45,6 +45,13 @@
           cargoLock.lockFile = ../Cargo.lock;
 
           target = targetTriple;
+
+          # nixpkgs' cargoSetupHook asks for a system AWS-LC. Build the vendored
+          # one instead, to link it into the static binary.
+          preBuild = ''
+            unset AWS_LC_SYS_USE_SYSTEM
+          '';
+
           doCheck = false;
         };
     in

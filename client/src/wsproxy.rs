@@ -212,7 +212,7 @@ fn handshake_error(error: WsError, hostname: &str, port: u16) -> anyhow::Error {
 /// 8441. This would cause a gateway that negotiates h2 to fail the upgrade
 /// silently.
 fn tls_connector(insecure: bool) -> Result<Connector> {
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
+    let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
     let builder = rustls::ClientConfig::builder_with_provider(provider.clone())
         .with_safe_default_protocol_versions()
         .context("building a TLS configuration")?;

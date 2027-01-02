@@ -30,7 +30,9 @@ fn main() -> Status {
     uefi::println!("{SENTINEL}");
 
     // Give the serial console a moment to flush before the machine vanishes,
-    // then power off. `reset` diverges, so control never returns.
+    // then power off. `reset` only returns if the firmware does not support it.
     uefi::boot::stall(Duration::from_millis(500));
     uefi::runtime::reset(uefi::runtime::ResetType::SHUTDOWN, Status::SUCCESS, None);
+
+    Status::UNSUPPORTED
 }

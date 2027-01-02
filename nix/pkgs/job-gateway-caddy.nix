@@ -15,8 +15,8 @@
 }:
 let
   base = pkgs.caddy.withPlugins {
-    plugins = [ "github.com/ggicci/caddy-jwt@v1.4.0" ];
-    hash = "sha256-28ZA3CVc/meSglrvMYWlnDpmDzbXgYsZJHze8t1Xa7o=";
+    plugins = [ "github.com/ggicci/caddy-jwt@v1.5.0" ];
+    hash = "sha256-Vxej94Ygz6f3FG+LEL2jMStPjByO27ytk2aOx9SwrCU=";
   };
 
   canExecute = pkgs.stdenv.buildPlatform.canExecute staticFor;
